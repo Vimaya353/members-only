@@ -58,4 +58,31 @@ async function postSignUp(req, res, next) {
   }
 }
 
-module.exports = { getSignUp, postSignUp: [validateSignUp, postSignUp] };
+const passport = require("passport");
+
+function getLogin(req, res) {
+  const messages = req.session.messages || [];
+  req.session.messages = []; // show each error once
+  res.render("login", { errors: messages });
+}
+
+const postLogin = passport.authenticate("local", {
+  successRedirect: "/",
+  failureRedirect: "/login",
+  failureMessage: true, // stores the strategy's message in req.session.messages
+});
+
+function logout(req, res, next) {
+  req.logout((err) => {
+    if (err) return next(err);
+    res.redirect("/");
+  });
+}
+
+module.exports = {
+  getSignUp,
+  postSignUp: [validateSignUp, postSignUp],
+  getLogin,
+  postLogin,
+  logout,
+};
