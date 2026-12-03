@@ -1,6 +1,10 @@
 require("dotenv").config();
 const express = require("express");
 const path = require("path");
+const session = require("express-session");
+const pgSession = require("connect-pg-simple")(session);
+const passport = require("./config/passport");
+const pool = require("./db/pool");
 const authRoutes = require("./routes/authRoutes");
 
 const app = express();
@@ -11,10 +15,27 @@ app.set("view engine", "ejs");
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, "public")));
 
+app.use(
+  session({
+    store: new pgSession({ pool }),
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: { maxAge: 1000 * 60 * 60 * 24 * 7 }, // 7 days
+  })
+);
+app.use(passport.initialize());
+app.use(passport.session());
+
+// Make the logged-in user available in every EJS template
+app.use((req, res, next) => {
+  res.locals.currentUser = req.user;
+  next();
+});
+
 app.get("/", (req, res) => res.render("index"));
 app.use("/", authRoutes);
 
-// Error-handling middleware (4 arguments)
 app.use((err, req, res, next) => {
   console.error(err);
   res.status(500).send("Something went wrong");
