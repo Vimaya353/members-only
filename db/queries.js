@@ -32,10 +32,31 @@ async function makeAdmin(id) {
   );
 }
 
+async function createMessage({ title, text, userId }) {
+  await pool.query(
+    "INSERT INTO messages (title, text, user_id) VALUES ($1, $2, $3)",
+    [title, text, userId]
+  );
+}
+
+async function getAllMessages() {
+  const { rows } = await pool.query(
+    `SELECT m.id, m.title, m.text, m.created_at,
+            u.first_name, u.last_name
+     FROM messages m
+     JOIN users u ON u.id = m.user_id
+     ORDER BY m.created_at DESC`
+  );
+  return rows;
+}
+
+
 module.exports = {
   createUser,
   getUserByEmail,
   getUserById,
   makeMember,
   makeAdmin,
+  createMessage,
+  getAllMessages
 };
