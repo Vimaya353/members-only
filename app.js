@@ -7,6 +7,7 @@ const passport = require("./config/passport");
 const pool = require("./db/pool");
 const authRoutes = require("./routes/authRoutes");
 const clubRoutes = require("./routes/clubRoutes");
+
 const app = express();
 
 app.set("views", path.join(__dirname, "views"));
@@ -35,7 +36,9 @@ app.use((req, res, next) => {
 
 app.get("/", (req, res) => res.render("index"));
 app.use("/", authRoutes);
+app.use("/", clubRoutes);
 
+// Error-handling middleware (must have 4 arguments and come last)
 app.use((err, req, res, next) => {
   console.error(err);
   res.status(500).send("Something went wrong");
