@@ -66,11 +66,18 @@ function getLogin(req, res) {
   res.render("login", { errors: messages });
 }
 
-const postLogin = passport.authenticate("local", {
-  successRedirect: "/",
-  failureRedirect: "/login",
-  failureMessage: true, // stores the strategy's message in req.session.messages
-});
+const postLogin = [
+  passport.authenticate("local", {
+    failureRedirect: "/login",
+    failureMessage: true,
+    keepSessionInfo: true, // Passport regenerates the session on login; this keeps returnTo
+  }),
+  (req, res) => {
+    const dest = req.session.returnTo || "/";
+    delete req.session.returnTo;
+    res.redirect(dest);
+  },
+];
 
 function logout(req, res, next) {
   req.logout((err) => {

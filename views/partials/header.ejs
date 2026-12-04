@@ -9,18 +9,18 @@
 <body>
   <nav>
     <a href="/">Home</a>
-<% if (currentUser) { %>
-  <span>Hi, <%= currentUser.first_name %></span>
-  <% if (!currentUser.is_member) { %>
-    <a href="/join">Join the club</a>
-  <% } %>
-  <form action="/logout" method="POST" class="inline">
-    <button type="submit">Log out</button>
-  </form>
-<% } else { %>
+    <% if (currentUser) { %>
+      <span>Hi, <%= currentUser.first_name %></span>
+      <a href="/messages/new">Create a new message</a>
+      <% if (!currentUser.is_member) { %>
+        <a href="/join">Join the club</a>
+      <% } %>
+      <form action="/logout" method="POST" class="inline">
+        <button type="submit">Log out</button>
+      </form>
+    <% } else { %>
       <a href="/sign-up">Sign up</a>
       <a href="/login">Log in</a>
-      <a href="/messages/new">Create a new message</a>
     <% } %>
   </nav>
   <main>
