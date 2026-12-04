@@ -6,7 +6,7 @@ const pgSession = require("connect-pg-simple")(session);
 const passport = require("./config/passport");
 const pool = require("./db/pool");
 const authRoutes = require("./routes/authRoutes");
-
+const clubRoutes = require("./routes/clubRoutes");
 const app = express();
 
 app.set("views", path.join(__dirname, "views"));
