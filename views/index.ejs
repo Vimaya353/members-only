@@ -1,4 +1,23 @@
 <%- include("partials/header") %>
+
 <h1>Members Only</h1>
-<p>Messages will appear here.</p>
+
+<% if (!isMember) { %>
+  <p class="notice">Authors and dates are hidden. Join the club to see who wrote what.</p>
+<% } %>
+
+<% if (messages.length === 0) { %>
+  <p>No messages yet. Be the first to post!</p>
+<% } %>
+
+<% messages.forEach(m => { %>
+  <article class="message">
+    <h2><%= m.title %></h2>
+    <p><%= m.text %></p>
+    <% if (isMember) { %>
+      <small>By <%= m.author %> on <%= new Date(m.createdAt).toLocaleString() %></small>
+    <% } %>
+  </article>
+<% }) %>
+
 <%- include("partials/footer") %>
