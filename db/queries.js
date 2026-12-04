@@ -20,4 +20,22 @@ async function getUserById(id) {
   return rows[0];
 }
 
-module.exports = { createUser, getUserByEmail,getUserById  };
+async function makeMember(id) {
+  await pool.query("UPDATE users SET is_member = true WHERE id = $1", [id]);
+}
+
+async function makeAdmin(id) {
+  // Admins are also members, so they can see authors
+  await pool.query(
+    "UPDATE users SET is_admin = true, is_member = true WHERE id = $1",
+    [id]
+  );
+}
+
+module.exports = {
+  createUser,
+  getUserByEmail,
+  getUserById,
+  makeMember,
+  makeAdmin,
+};
