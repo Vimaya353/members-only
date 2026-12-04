@@ -1,0 +1,23 @@
+<%- include("partials/header") %>
+
+<h1>Create a new message</h1>
+
+<% if (errors.length) { %>
+  <ul class="errors">
+    <% errors.forEach(err => { %>
+      <li><%= err.msg %></li>
+    <% }) %>
+  </ul>
+<% } %>
+
+<form action="/messages/new" method="POST">
+  <label for="title">Title</label>
+  <input id="title" name="title" type="text" required value="<%= values.title || '' %>" />
+
+  <label for="text">Message</label>
+  <textarea id="text" name="text" rows="5" required><%= values.text || '' %></textarea>
+
+  <button type="submit">Post</button>
+</form>
+
+<%- include("partials/footer") %>
