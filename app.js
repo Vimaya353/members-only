@@ -10,7 +10,7 @@ const clubRoutes = require("./routes/clubRoutes");
 const messageRoutes = require("./routes/messageRoutes");
 
 const app = express();
-
+app.set("trust proxy", 1);
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 
@@ -19,11 +19,16 @@ app.use(express.static(path.join(__dirname, "public")));
 
 app.use(
   session({
-    store: new pgSession({ pool }),
+    store: new pgSession({ pool, createTableIfMissing: true }),
     secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
-    cookie: { maxAge: 1000 * 60 * 60 * 24 * 7 }, // 7 days
+    cookie: {
+      maxAge: 1000 * 60 * 60 * 24 * 7,
+      httpOnly: true, // JavaScript in the browser can't read the cookie
+      sameSite: "lax", // helps block cross-site request forgery
+      secure: process.env.NODE_ENV === "production", // HTTPS only in production
+    },
   })
 );
 app.use(passport.initialize());
