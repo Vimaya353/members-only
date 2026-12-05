@@ -17,6 +17,11 @@
     <% if (isMember) { %>
       <small>By <%= m.author %> on <%= new Date(m.createdAt).toLocaleString() %></small>
     <% } %>
+    <% if (currentUser && currentUser.is_admin) { %>
+      <form action="/messages/<%= m.id %>/delete" method="POST" class="inline">
+        <button type="submit">Delete</button>
+      </form>
+    <% } %>
   </article>
 <% }) %>
 
