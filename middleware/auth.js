@@ -3,4 +3,9 @@ function ensureAuth(req, res, next) {
   res.redirect("/login");
 }
 
-module.exports = { ensureAuth };
+function ensureAdmin(req, res, next) {
+  if (req.isAuthenticated() && req.user.is_admin) return next();
+  res.status(403).send("Forbidden: admins only");
+}
+
+module.exports = { ensureAuth, ensureAdmin };

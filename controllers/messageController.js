@@ -62,8 +62,18 @@ async function postNewMessage(req, res, next) {
   }
 }
 
+async function deleteMessage(req, res, next) {
+  try {
+    await db.deleteMessage(req.params.id);
+    res.redirect("/");
+  } catch (err) {
+    next(err);
+  }
+}
+
 module.exports = {
   getHome,
   getNewMessage,
   postNewMessage: [validateMessage, postNewMessage],
+  deleteMessage
 };
