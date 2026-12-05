@@ -2,7 +2,7 @@
 
 A private clubhouse where anyone can read messages, but only club members can see who wrote them. Built with Node.js, Express, PostgreSQL and Passport.js as part of [The Odin Project](https://www.theodinproject.com/lessons/node-path-nodejs-members-only).
 
-**Live site:** _add your URL here_
+**Live site:** https://members-only-w5t2.onrender.com
 
 ## Roles
 
